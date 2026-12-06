@@ -11,6 +11,7 @@
   <meta property="og:image" content="https://kazilytics.com/img/kazi-logo.png">
   <meta name="theme-color" content="#0091AD">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -29,6 +30,7 @@
         <a href="#due-diligence">Due diligence</a>
         <a href="#credit-analytics">Credit analytics</a>
         <a href="#ai">AI engine</a>
+        <a href="#map">Map</a>
         <a href="#who">Who we serve</a>
         <a class="btn btn-small" href="#contact">Contact us</a>
       </nav>
@@ -233,6 +235,29 @@
     </section>
 
     <!-- WHO WE SERVE -->
+    <!-- TRANSACTION MAP: real located transactions, client ids anonymised (tools/build_map_data.py) -->
+    <section class="section section-tint" id="map">
+      <div class="container">
+        <h2 class="section-title">See where the money moves</h2>
+        <p class="section-intro">KAZI places transactions on the map from ATM, POS, agent and bank-branch details in statement descriptions. This map shows real located transactions from KAZI clients, with every client anonymised.</p>
+        <div class="map-wrap">
+          <div id="tx-map" class="tx-map" role="region" aria-label="Map of transaction locations in Kenya"></div>
+          <div class="map-panel">
+            <div class="map-row">
+              <label><input type="checkbox" id="map-cr" checked> <span class="dot dot-cr"></span>Credits (money in)</label>
+              <label><input type="checkbox" id="map-dr" checked> <span class="dot dot-dr"></span>Debits (money out)</label>
+            </div>
+            <div class="map-row">
+              <label><input type="checkbox" id="map-src-t" checked> ATM / POS / agent</label>
+              <label><input type="checkbox" id="map-src-b" checked> Bank branch</label>
+            </div>
+            <p class="map-totals" id="map-totals"></p>
+            <p class="map-note">All clients, all years. Dot area is proportional to value. Click a dot for the number of transactions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="who">
       <div class="container">
         <h2 class="section-title">Built for lenders and investors in MSMEs</h2>
@@ -264,9 +289,13 @@
     </div>
     <div class="container">
       <address class="footer-address">Kazilytics Ltd, 2 Bridge Street, Hereford HR4 9DF, UK</address>
+      <p class="footer-privacy">No cookies or tracking. The map loads tiles from OpenStreetMap, which receives your IP address.</p>
     </div>
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="data/locations.js" defer></script>
+  <script src="js/map.js" defer></script>
 </body>
 </html>

@@ -199,3 +199,22 @@ a { color: var(--teal-700); }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- Transaction map ---------- */
+.map-wrap { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #fff; }
+.tx-map { height: 560px; z-index: 0; }
+.map-panel { position: absolute; z-index: 500; top: 14px; right: 14px; width: 300px; background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: .88rem; box-shadow: 0 4px 14px rgba(11,46,79,.15); }
+.map-row { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 8px; }
+.map-panel select { font: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; background: #fff; color: var(--ink); max-width: 130px; }
+.map-panel .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+.dot-cr { background: #00983A; } .dot-dr { background: #D7442E; }
+.map-totals { margin: 4px 0 2px; font-variant-numeric: tabular-nums; color: var(--navy); font-weight: 600; }
+.map-note { margin: 0; color: var(--muted); font-size: .8rem; }
+.leaflet-popup-content { font: 13px/1.45 var(--font); }
+.leaflet-popup-content table td:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.leaflet-popup-content .muted { color: var(--muted); }
+.footer-privacy { text-align: center; font-size: .8rem; margin: 6px 0 0; opacity: .8; }
+@media (max-width: 700px) {
+  .tx-map { height: 440px; }
+  .map-panel { position: static; width: auto; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+}
